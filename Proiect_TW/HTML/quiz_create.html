@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crează Quiz</title>
+    <link rel="stylesheet" href="../CSS/quiz_create.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>Quiz Grade Management</h1>
+            <ul class="nav-links">
+                <li><a href="quiz_home.html">Acasă</a></li>
+                <li><a href="quiz_create.html">Crează Quiz</a></li>
+                <li><a href="quiz_dashboard.html">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="create-header">
+            <h1>Crează un Quiz Nou</h1>
+            <p>Completează formularul pentru a crea un quiz personalizat</p>
+        </div>
+
+        <form id="quizForm" class="quiz-form">
+            <!-- Quiz Details -->
+            <div class="form-section">
+                <h2>Detalii Quiz</h2>
+                <div class="form-group">
+                    <label for="quizTitle">Titlu Quiz *</label>
+                    <input type="text" id="quizTitle" required placeholder="Ex: Test Matematică - Capitolul 3">
+                </div>
+
+                <div class="form-group">
+                    <label for="quizDescription">Descriere</label>
+                    <textarea id="quizDescription" rows="3" placeholder="Descriere scurtă despre quiz"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="timeLimit">Timp Limită (minute)</label>
+                        <input type="number" id="timeLimit" min="1" placeholder="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passingScore">Scor Minim Promovare (%)</label>
+                        <input type="number" id="passingScore" min="0" max="100" value="60">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Întrebări</h2>
+                    <button type="button" class="btn btn-add" id="addQuestionBtn">+ Adaugă Întrebare</button>
+                </div>
+                
+                <div class="info-box">
+                    <strong>💡 Instrucțiuni:</strong>
+                    <ul style="margin: 10px 0 0 20px;">
+                        <li><strong>Multiple Choice:</strong> Selectează butonul radio (O) pentru UN SINGUR răspuns corect</li>
+                        <li><strong>Multiple Select:</strong> Bifează checkbox-urile (☑) pentru TOATE răspunsurile corecte</li>
+                        <li><strong>True/False:</strong> Selectează Adevărat sau Fals</li>
+                        <li><strong>Răspuns Scurt:</strong> Scrie răspunsul corect în câmp</li>
+                    </ul>
+                    Răspunsurile corecte selectate vor fi marcate cu verde.
+                </div>
+
+                <div id="questionsContainer"></div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='quiz_home.html'">Anulează</button>
+                <button type="submit" class="btn btn-primary">Salvează Quiz</button>
+            </div>
+        </form>
+
+        <!-- Preview Link Section -->
+        <div id="linkSection" class="link-section" style="display: none;">
+            <h3>Quiz creat cu succes! </h3>
+            <p>Link unic pentru studenți:</p>
+            <div class="link-display">
+                <input type="text" id="uniqueLink" readonly>
+                <button onclick="copyLink()" class="btn btn-copy">Copiază</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../JS/api_service.js"></script>
+    <script src="../JS/quiz_create.js"></script>
+</body>
+</html>
